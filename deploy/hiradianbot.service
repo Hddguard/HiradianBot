@@ -1,0 +1,18 @@
+[Unit]
+Description=HiradianBot Twitch moderation bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/HiradianBot
+EnvironmentFile=/home/ubuntu/HiradianBot/.env
+ExecStart=/home/ubuntu/HiradianBot/.venv/bin/hiradianbot
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
